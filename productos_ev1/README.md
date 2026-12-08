@@ -1,5 +1,13 @@
 # Justificacion y desarrollo de entrega
 
+## Estructura del proyecto
+
+- `productos_ev1/`: aplicación Spring Boot (controladores, servicios, repositorio, modelo, manejo de excepciones y pruebas unitarias/de aplicación).
+- `productos_ev1/k8s/`: manifiestos de Kubernetes (`deploy.yaml` y `service.yaml`).
+- `.github/workflows/pipeline-prueba.yml`: pipeline de CI/CD en GitHub Actions.
+- `Dockerfile` y `docker-compose.yml`: construcción multi-etapa y levantamiento local con base de datos MySQL.
+- `.env`: variables de entorno para ejecución local con Docker Compose *(no subir credenciales reales a repositorios públicos)*.
+  
 ## Resumen
 
 La entrega consta de una api sencilla. Esta fue desarrollada bajo la estrategia de desarollo trunk-based principalmente debido a la simplicidad del proyecto, sin embargo hay otros factores que se consideraron a la hora de la eleccion, por ejemplo la alineacion con la cultura de integracion y entrega continua (CI/CD) que se requeria para esta entrega. De esta manera los avances fueron pequeños, los cuales despues de ser subidos (pusheados) a su branch correspondiente se mergearon a la rama principal. 
@@ -16,10 +24,17 @@ Ademas esta metodologia de trabajo disminuye los conflictos de fusion masivos (m
 * H2 database
 * Validation
 
-## Sobre las branches
+## Estrategia de ramas y flujo de trabajo
 
-Se mantuvo el orden requerido para la entrega desarrollando las branches en 'funcionlidades'. Todas tienen el nombre *feature* seguido de lo que se desarolló por ejemplo *feature/modelo-producto* 
+El desarrollo se trabajó bajo un enfoque ágil con ramas principales y temporales (`feature/*` y `hotfix/*`) integradas mediante *Pull Requests* y *merges* hacia las ramas base (`develop` y `main`), buscando avances incrementales y menor conflicto de integración.
 
+> Nota: las ramas temporales utilizadas durante el desarrollo fueron eliminadas tras su integración; la trazabilidad de cambios queda respaldada en el historial de commits y *pull requests* del repositorio.
+
+Para ejecutar el proyecto de forma local:
+
+- [Git](https://git-scm.com/)
+- [Docker Engine](https://docs.docker.com/get-docker/) y [Docker Compose](https://docs.docker.com/compose/) (v2+)
+- [Java 21](https://adoptium.net/) y [Maven](https://maven.apache.org/) (o `./mvnw` / `mvnw.cmd`) para ejecución directa sin contenedores
 
 ## Sobre automatizacion (CI/CD)
 
@@ -30,21 +45,6 @@ El rol de la automatizacion dentro de un proceso de CI/CD a la hora de desarroll
 3. Configura Java JDK
 4. Ejecuta comandos de prueba
 5. Compila e instala dependencias con Maven
-
-
-# API REST Spring Boot - Proyecto Evaluación DevOps
-
-Este repositorio contiene una API REST en Spring Boot (Java 21)[cite: 2] con persistencia en MySQL 8, configurada e integrada bajo buenas prácticas de DevOps que incluyen containerización con Docker[cite: 2], orquestación local con Docker Compose (orden de arranque, healthcheck y volúmenes), y automatización de integración continua (CI) mediante GitHub Actions.
-
----
-
-## Requisitos Previos
-
-Para ejecutar y probar este proyecto de forma local necesitarás:
-
-- [Git](https://git-scm.com/)
-- [Docker Engine](https://docs.docker.com/get-docker/) y [Docker Compose](https://docs.docker.com/compose/) (v2+)
-- [Java OpenJDK 21](https://adoptium.net/) y [Apache Maven 3.9+](https://maven.apache.org/) (opcional si deseas ejecutar el proyecto sin contenedores)
 
 ---
 
