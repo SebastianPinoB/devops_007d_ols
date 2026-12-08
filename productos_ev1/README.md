@@ -1,4 +1,4 @@
-# Justificacion y desarrollo de entrega evaluacion 1 
+# Justificacion y desarrollo de entrega
 
 ## Resumen
 
