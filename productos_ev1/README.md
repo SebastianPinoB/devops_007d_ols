@@ -7,6 +7,7 @@
 - `.github/workflows/pipeline-prueba.yml`: pipeline de CI/CD en GitHub Actions.
 - `Dockerfile` y `docker-compose.yml`: construcción multi-etapa y levantamiento local con base de datos MySQL.
 - `.env`: variables de entorno para ejecución local con Docker Compose *(no subir credenciales reales a repositorios públicos)*.
+- `monitoring/`: configuración declarativa de observabilidad (`prometheus.yml` para recolección de métricas y `grafana-dashboard.json` para visualización en paneles).
   
 ## Resumen
 
@@ -46,6 +47,12 @@ El rol de la automatizacion dentro de un proceso de CI/CD a la hora de desarroll
 4. Ejecuta comandos de prueba
 5. Compila e instala dependencias con Maven
 
+---
+
+## Despliegue y consideraciones técnicas
+
+- **Observabilidad y métricas (`monitoring/`):** se incluye la configuración declarativa base para monitoreo y dashboards mediante **Prometheus** (`prometheus.yml`, configurado para recolectar métricas cada 15s desde `/actuator/prometheus`) y **Grafana** (`grafana-dashboard.json`, con paneles para disponibilidad del servicio, tasa de peticiones HTTP y uso de memoria JVM), lista para integrarse al entorno de ejecución con Spring Boot Actuator habilitado.
+- **Seguridad:** el pipeline incorpora escaneo de secretos con **Gitleaks** y análisis de dependencias con **Snyk**. Como mejora para un entorno productivo real, se recomienda migrar las credenciales de `deploy.yaml` hacia *Kubernetes Secrets*.
 ---
 
 ## Configuración de Variables de Entorno
