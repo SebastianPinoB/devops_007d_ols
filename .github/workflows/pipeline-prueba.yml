@@ -1,4 +1,4 @@
-name: pipeline entrega evaluacion 1
+name: pipeline entrega evaluacion final
 on:
   push:
     branches: [develop]
@@ -72,6 +72,12 @@ jobs:
         with:
           name: jacoco-report
           path: target/site/jacoco/
+
+      #Escaneo de de secretos
+      - name: Escaneo de secretos con Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     
   build:
     name: Build Jar

@@ -1,0 +1,38 @@
+{
+  "title": "Productos API - Métricas DevOps",
+  "uid": "productos-api-dashboard",
+  "schemaVersion": 38,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Estado del Servicio (UP)",
+      "targets": [
+        {
+          "expr": "up{job=\"productos-api\"}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Peticiones HTTP por segundo",
+      "targets": [
+        {
+          "expr": "rate(http_server_requests_seconds_count[1m])"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Uso de Memoria JVM",
+      "targets": [
+        {
+          "expr": "jvm_memory_used_bytes"
+        }
+      ]
+    }
+  ]
+}
